@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浙大翻译学 · 训练手册</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+  :root {
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --border: #e0ded8;
+    --text: #1a1a1a;
+    --text-secondary: #6b6860;
+    --text-muted: #9a9790;
+    --accent: #1a3a5c;
+    --accent-light: #e8eef4;
+    --red: #c41e3a;
+    --red-light: #fde8ec;
+    --green: #2d6a4f;
+    --green-light: #e8f5ef;
+    --radius: 6px;
+    --radius-lg: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 2px 8px rgba(0,0,0,0.08);
+    --max-w: 1080px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--accent);
+    color: #fff;
+    padding: 48px 0 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .header-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .header-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .header-sub {
+    font-size: 14px;
+    opacity: 0.7;
+    font-weight: 300;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius);
+    padding: 12px 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    text-align: right;
+    line-height: 1.8;
+  }
+  .header-badge span { opacity: 0.6; }
+  .header-badge strong { font-weight: 600; font-size: 16px; }
+
+  /* ── Container ── */
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  /* ── Section ── */
+  .section {
+    margin-top: 40px;
+  }
+  .section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ── Goal Cards ── */
+  .goal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .goal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .goal-card.primary {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding: 24px 28px;
+    border-left: 4px solid var(--accent);
+  }
+  .goal-code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .goal-name { font-size: 18px; font-weight: 600; }
+  .goal-meta { font-size: 12px; color: var(--text-muted); }
+  .goal-subject { font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-top: 4px; }
+  .goal-score { font-size: 26px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; margin-top: 4px; }
+  .goal-score small { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+
+  @media (max-width: 768px) {
+    .goal-grid { grid-template-columns: repeat(2, 1fr); }
+    .goal-card.primary { flex-direction: column; text-align: center; gap: 8px; }
+  }
+
+  /* ── Daily Table ── */
+  .daily-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .daily-table thead th {
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 14px 16px;
+    text-align: left;
+  }
+  .daily-table tbody td {
+    padding: 13px 16px;
+    font-size: 13.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .daily-table tbody tr:last-child td { border-bottom: none; }
+  .daily-table tbody tr:hover { background: var(--accent-light); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .badge-r { background: var(--red-light); color: var(--red); }
+  .badge-l { background: #e8f0f8; color: #2a5a8a; }
+  .badge-s { background: #f5efe8; color: #8a6a2a; }
+  .badge-w { background: #eae8f5; color: #4a3a8a; }
+  .badge-t { background: var(--green-light); color: var(--green); }
+  .badge-f { background: #f5e8f0; color: #7a3a6a; }
+
+  @media (max-width: 768px) {
+    .daily-table { font-size: 11px; }
+    .daily-table thead th, .daily-table tbody td { padding: 8px 6px; }
+  }
+
+  /* ── Flow Cards ── */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .flow-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .flow-card.full { grid-column: 1 / -1; }
+  .flow-card h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .flow-card h3 .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-read { background: var(--red); }
+  .dot-listen { background: #2a5a8a; }
+  .dot-speak { background: #8a6a2a; }
+  .dot-write { background: #4a3a8a; }
+  .dot-trans { background: var(--green); }
+  .dot-fr { background: #7a3a6a; }
+
+  .flow-steps {
+    list-style: none;
+    counter-reset: step;
+  }
+  .flow-steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 32px;
+    padding-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    border-left: 1.5px dashed var(--border);
+    margin-left: 9px;
+  }
+  .flow-steps li:last-child { border-left: none; padding-bottom: 0; }
+  .flow-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: -13px;
+    top: -1px;
+    width: 24px;
+    height: 24px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--text-secondary);
+  }
+  .flow-steps li em {
+    font-style: normal;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .flow-steps li .hint {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .flow-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Timeline ── */
+  .timeline {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    padding: 16px 0;
+    scrollbar-width: thin;
+  }
+  .timeline-phase {
+    flex: 1;
+    min-width: 140px;
+    border-left: 2px solid var(--border);
+    padding: 0 16px 16px;
+    position: relative;
+  }
+  .timeline-phase:first-child { border-left: none; }
+  .timeline-phase::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .timeline-phase:first-child::before { left: -1px; }
+  .tl-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .tl-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .tl-items { font-size: 12px; color: var(--text-secondary); line-height: 1.7; }
+  .tl-items .hl { color: var(--red); font-weight: 500; }
+
+  @media (max-width: 768px) {
+    .timeline { flex-direction: column; }
+    .timeline-phase { border-left: none; border-top: 2px solid var(--border); padding: 12px 0; min-width: auto; }
+    .timeline-phase:first-child { border-top: none; }
+  }
+
+  /* ── Materials Table ── */
+  .mat-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .mat-table thead th {
+    background: #f5f4f0;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 12px 16px;
+    text-align: left;
+    color: var(--text-secondary);
+  }
+  .mat-table tbody td {
+    padding: 11px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mat-table tbody tr:last-child td { border-bottom: none; }
+  .mat-table .buy { color: var(--red); font-size: 11px; font-weight: 500; }
+  .mat-table .free { color: var(--green); font-size: 11px; font-weight: 500; }
+
+  /* ── Milestones ── */
+  .milestones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .ms-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    border-top: 3px solid var(--accent);
+  }
+  .ms-card.danger { border-top-color: var(--red); }
+  .ms-card .ms-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .ms-card.danger .ms-num { color: var(--red); }
+  .ms-card .ms-label { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .ms-card .ms-detail { font-size: 12px; color: var(--text-secondary); }
+
+  @media (max-width: 768px) {
+    .milestones { grid-template-columns: 1fr; }
+  }
+
+  /* ── Checkpoints ── */
+  .checkpoints {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .cp {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .cp .cp-time { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 6px; }
+  .cp .cp-what { font-size: 12px; font-weight: 500; line-height: 1.5; }
+  .cp .cp-pass { font-size: 10px; color: var(--green); margin-top: 4px; }
+
+  @media (max-width: 768px) {
+    .checkpoints { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 48px;
+    padding: 32px 0;
+    border-top: 2px solid var(--border);
+    text-align: center;
+  }
+  .footer blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--accent);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  /* ── Print ── */
+  @media print {
+    body { background: #fff; }
+    .header { background: #fff; color: #000; border-bottom: 3px solid #000; }
+    .header::after { display: none; }
+    .header-badge { border-color: #000; background: none; }
+    .section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── Header ─── -->
+<header class="header">
+  <div class="header-inner">
+    <div>
+      <div class="header-tag">Postgraduate Training Plan</div>
+      <h1>浙江大学 · 翻译学</h1>
+      <div class="header-sub">学术硕士 0502Z2 · 外国语学院 · 全日制 3 年</div>
+    </div>
+    <div class="header-badge">
+      <span>目标总分</span><br>
+      <strong style="font-size:28px;">400+</strong><br>
+      <span>统考招 5 人 · 复试线 351<br>不接受调剂</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ─── 1. 目标分数 ─── -->
+  <div class="section">
+    <div class="section-title"><span class="num">1</span> 目标分数</div>
+    <div class="goal-grid">
+      <div class="goal-card primary">
+        <div>
+          <div class="goal-code">0502Z2</div>
+          <div class="goal-name">翻译学 · Translation Studies</div>
+          <div class="goal-meta">浙江大学 · 外国语学院 · 学术硕士</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px; color:var(--text-muted);">总分 / 500</div>
+          <div style="font-size:36px; font-weight:700; font-family:'IBM Plex Mono';">400<span style="font-size:18px; color:var(--text-muted);">–420</span></div>
+        </div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-subject">101 政治</div>
+        <div class="goal-score">75</div>
+        <small>全国统考 · 冲刺 75</small>
+      </div>
+      <div class="goal-card">
+        <div class="goal-subject">255 二外法语</div>
+        <div class="goal-score">85</div>
+        <small>浙大自命题 · 底线 80</small>
+      </div>
+      <div class="goal-card">
+        <div class="goal-subject">717 翻译理论与实践</div>
+        <div class="goal-score">130</div>
+        <small>150 分 · 底线 125</small>
+      </div>
+      <div class="goal-card">
+        <div class="goal-subject">812 英语翻译与写作</div>
+        <div class="goal-score">130</div>
+        <small>150 分 · 底线 125</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 2. 每日训练清单 ─── -->
+  <div class="section">
+    <div class="section-title"><span class="num">2</span> 每日训练清单 · 约 2.5–3 小时</div>
+    <div style="overflow-x:auto;">
+    <table class="daily-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>项目</th>
+          <th>能力</th>
+          <th>材料</th>
+          <th>时长</th>
+          <th>方法摘要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><span class="badge badge-f">法语</span></td>
+          <td>碎片积累</td>
+          <td>Duolingo / Anki</td>
+          <td>10′</td>
+          <td>碎片时间刷词，不用整块时间</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><span class="badge badge-r">精读</span></td>
+          <td>读</td>
+          <td>经济学人 Leaders</td>
+          <td>40–60′</td>
+          <td>不查词→查词→朗读。生词记 Anki</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><span class="badge badge-l">影子跟读</span></td>
+          <td>听+说</td>
+          <td>同上文章音频</td>
+          <td>10′</td>
+          <td>落后 2 个词跟读，模仿语调节奏</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><span class="badge badge-t">英译汉</span></td>
+          <td>译</td>
+          <td>CATTI 二级 / 经济学人</td>
+          <td>25′</td>
+          <td>四步法：翻→对照→找差距→重翻</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><span class="badge badge-t">汉译英</span></td>
+          <td>译</td>
+          <td>张培基散文 / CATTI 二级</td>
+          <td>25′</td>
+          <td>同上四步法。差距大=空间大</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><span class="badge badge-l">BBC 盲听</span></td>
+          <td>听</td>
+          <td>BBC World Service</td>
+          <td>15′</td>
+          <td>盲听×2→字幕→盲听→第二天重听</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><span class="badge badge-l">TED 复述</span></td>
+          <td>听+说</td>
+          <td>TED 翻译/语言学话题</td>
+          <td>10′</td>
+          <td>听 5′→暂停→英文口头复述一段</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><span class="badge badge-s">即兴说话</span></td>
+          <td>说</td>
+          <td>随机话题</td>
+          <td>15′</td>
+          <td>开口说 5′，录音→回听→重说</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><span class="badge badge-f">法语复习</span></td>
+          <td>法语</td>
+          <td>课堂内容 + 语法大全</td>
+          <td>20′</td>
+          <td>动词变位默写 1 组 + 朗读 + 背 20 词</td>
+        </tr>
+        <tr style="background:#fef9f0;">
+          <td>+</td>
+          <td><span class="badge badge-w">英文写作</span></td>
+          <td>写</td>
+          <td>自出话题</td>
+          <td>40′</td>
+          <td>每周 2 篇，写到能重写不出错</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ─── 3. 各模块怎么做 ─── -->
+  <div class="section">
+    <div class="section-title"><span class="num">3</span> 各模块怎么做 · 流程方法</div>
+
+    <div class="flow-grid">
+
+      <!-- 读 -->
+      <div class="flow-card full">
+        <h3><span class="dot dot-read"></span> 精读 · 经济学人 Leaders · 每天 40-60′</h3>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; font-size:13px;">
+          <div style="background:var(--accent-light); padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:6px;">STEP 1 · 不查词硬读</div>
+            <div style="line-height:1.8; font-size:12px; color:var(--text-secondary);">
+              从头到尾读一遍，不查任何词<br>
+              问自己三个问题：<br>
+              ① 作者的核心观点是什么？<br>
+              ② 文章分几段，每段讲什么？<br>
+              ③ 作者的态度是赞成还是反对？<br>
+              <strong>练的是考试遇到生词的抗压能力</strong>
+            </div>
+          </div>
+          <div style="background:#f5f4f0; padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:6px;">STEP 2 · 逐句查词精读</div>
+            <div style="line-height:1.8; font-size:12px; color:var(--text-secondary);">
+              每句读懂，不跳不猜<br>
+              生词记入 Anki（附例句，不记裸词）<br>
+              标记好用的表达法和句式：<br>
+              动宾搭配、过渡词、倒装/强调结构<br>
+              标注你认为翻译时会难处理的句子
+            </div>
+          </div>
+          <div style="background:#f5f4f0; padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:6px;">STEP 3 · 朗读全文</div>
+            <div style="line-height:1.8; font-size:12px; color:var(--text-secondary);">
+              出声朗读整篇文章，不默读<br>
+              注意：语调节奏、连读弱读<br>
+              录下来自己听，对比原音频<br>
+              练语感 + 复试口语发音和节奏<br>
+              读完能用英文说文章大意 = 真正读完
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px; display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div style="background:#fef9f0; border:1px solid #f0e6d0; border-radius:var(--radius); padding:10px 14px; font-size:12px; color:var(--text-secondary);">
+            <strong>选材标准：</strong>经济学人 Leaders 版块，800-1000 词。优先选国际政治、科技、文化话题。不要选自己已经熟悉的中国新闻。
+          </div>
+          <div style="background:#fef9f0; border:1px solid #f0e6d0; border-radius:var(--radius); padding:10px 14px; font-size:12px; color:var(--text-secondary);">
+            <strong>检验：</strong>大二上结束不查词读懂 50% → 大二下 70-80% → 大三上 85% → 大三下 90%。
+            <strong>前期一篇文章 50 个生词正常。</strong>半年后自降。
+          </div>
+        </div>
+      </div>
+
+      <!-- 听 -->
+      <div class="flow-card full">
+        <h3><span class="dot dot-listen"></span> 听力 · BBC World Service + TED · 每天 25′</h3>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; font-size:13px;">
+          <div style="background:var(--accent-light); padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:8px;">BBC 新闻 · 每天 15′</div>
+            <div style="line-height:1.9; font-size:12px; color:var(--text-secondary);">
+              <strong>① 盲听第 1 遍 &nbsp;</strong>抓大意——几条新闻？每条用一句话概括<br>
+              <strong>② 盲听第 2 遍 &nbsp;</strong>补细节——人名、数字、时间、因果<br>
+              <strong>③ 看字幕标红 &nbsp;</strong>标出听错和完全没听出来的地方，查生词<br>
+              <strong>④ 盲听第 3 遍 &nbsp;</strong>直到每个词都听清，跟读一遍<br>
+              <strong>⑤ 第二天 &nbsp;</strong>重听同一段，检验是否真吃透了<br>
+              前期一段 3′ 新闻花 20 分钟正常。不求快求扎实。<br>
+              <strong>材料：</strong>BBC Sounds App（免费）/ B 站搜"BBC 新闻听力"
+            </div>
+          </div>
+          <div style="background:#f5f4f0; padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:8px;">TED / 学术讲座 · 每天 10′</div>
+            <div style="line-height:1.9; font-size:12px; color:var(--text-secondary);">
+              <strong>选主题：</strong>翻译、语言学、AI、文学相关。复试会问这类内容。<br>
+              <strong>① 听 5 分钟一段 &nbsp;</strong>不暂停，抓核心观点<br>
+              <strong>② 暂停 → 英文口头复述 &nbsp;</strong>这段讲了什么？用自己的话说，不背书<br>
+              <strong>③ 继续下一段 &nbsp;</strong>重复<br>
+              <strong>④ 整场听完后 &nbsp;</strong>用英文完整概括整个演讲的核心观点<br>
+              练的是复试场景——教授说一段话，你得听懂并回应。<br>
+              <strong>材料：</strong>TED 官网 / B 站搜"翻译 TED""语言学 TED""AI translation"
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px; background:#fef9f0; border:1px solid #f0e6d0; border-radius:var(--radius); padding:10px 14px; font-size:12px; color:var(--text-secondary);">
+          <strong>BBC 和 TED 的分工：</strong>BBC 练纯听力底子（无画面、语速快、口音杂）；TED 练复试场景模拟（学术内容、长段陈述、听完输出）。
+          <strong>TED 当前听懂 60% → 大三下目标 90%。</strong>
+        </div>
+      </div>
+
+      <!-- 说 -->
+      <div class="flow-card full">
+        <h3><span class="dot dot-speak"></span> 口语 · 影子跟读 + 即兴说话 · 每天 25′</h3>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; font-size:13px;">
+          <div style="background:var(--accent-light); padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:8px;">影子跟读 · 每天 10′</div>
+            <div style="line-height:1.9; font-size:12px; color:var(--text-secondary);">
+              <strong>材料：</strong>当天精读的经济学人文章音频（App 内播放）<br>
+              <strong>方法：</strong>落后音频 2 个词开始跟读。音频不停，你也不停。<br>
+              <strong>不求理解，求嘴巴跟上。</strong>模仿：语速、语调、节奏、连读。<br>
+              跟不上就减速（0.75×），跟上了回到 1×。<br>
+              每天同一段跟 3 遍：第 1 遍磕绊 → 第 2 遍流畅 → 第 3 遍自然。<br>
+              <strong>目的是肌肉记忆——</strong>让嘴巴习惯英语的发音方式和节奏，<br>不是脑记，是嘴记。复试时发音好听 = 第一印象赢了。
+            </div>
+          </div>
+          <div style="background:#f5f4f0; padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:8px;">即兴说话 · 每天 15′</div>
+            <div style="line-height:1.9; font-size:12px; color:var(--text-secondary);">
+              <strong>话题来源：</strong>当天精读文章主题 / 雅思口语 Part 3 / 自己随机出题<br>
+              例："Should AI replace human translators?"<br>
+              "What makes a good translation?"<br>
+              <strong>① 开口说，录音，撑满 5 分钟。</strong>不许停、不许写稿。<br>
+              前期 30 秒就卡正常——查不会的词，继续撑。<br>
+              <strong>② 回听录音 &nbsp;</strong>标记：哪里卡了？哪里重复了？哪里表达不地道？<br>
+              <strong>③ 查词补上 → 重说同一话题 &nbsp;</strong>对比两次录音看进步。<br>
+              结构提示：观点 → 原因一 + 例子 → 原因二 + 例子 → 总结。<br>
+              <strong>检验：</strong>大二上 2′ → 大二下 3-4′ → 大三上 4-5′ → 大三下稳定 5′。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 写 -->
+      <div class="flow-card full">
+        <h3><span class="dot dot-write"></span> 写作 · 每周 2 篇 · 每篇 40′ 限时 500 词</h3>
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; font-size:13px;">
+          <div style="background:var(--accent-light); padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:6px;">STEP 1 · 自出题限时写</div>
+            <div style="line-height:1.8; font-size:12px; color:var(--text-secondary);">
+              根据当周精读文章主题出题<br>
+              结构：亮观点（50词）→<br>
+              论据一+例子（150词）→<br>
+              论据二+例子（150词）→<br>
+              结论（50词）<br>
+              <strong>限时 40 分钟，不超时。</strong><br>
+              不许先写中文再翻译！
+            </div>
+          </div>
+          <div style="background:#f5f4f0; padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:6px;">STEP 2 · 自查语法</div>
+            <div style="line-height:1.8; font-size:12px; color:var(--text-secondary);">
+              逐项查：<br>
+              三单 -s（he/she/it 后的动词）<br>
+              冠词 a/an/the<br>
+              时态一致性<br>
+              介词搭配（in/on/at/for）<br>
+              中式语序（状语位置）<br>
+              用红笔标出自己发现的错误
+            </div>
+          </div>
+          <div style="background:#f5f4f0; padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:6px;">STEP 3 · 外部批改</div>
+            <div style="line-height:1.8; font-size:12px; color:var(--text-secondary);">
+              丢 ChatGPT，提示词：<br>
+              "只改语法错误和不通顺的表达，<br>不要重写内容，不要改我的观点<br>和论证结构。"<br>
+              对照修改稿，看哪些错你自己<br>没查出来。<br>
+              <strong>每人建立一个"惯性错误"清单。</strong>
+            </div>
+          </div>
+          <div style="background:var(--accent); padding:14px; border-radius:var(--radius); color:#fff;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; opacity:0.8; margin-bottom:6px;">STEP 4 ★ 重写</div>
+            <div style="line-height:1.8; font-size:12px; opacity:0.9;">
+              当天或第二天<br>
+              不看原稿，重新写同一篇。<br>
+              <strong>这步是进步最快的。</strong><br>
+              不重写 = 前面三步白做。<br>
+              对比两版，看惯性错误<br>
+              有没有被打破。
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px; display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div style="background:#fef9f0; border:1px solid #f0e6d0; border-radius:var(--radius); padding:10px 14px; font-size:12px; color:var(--text-secondary);">
+            <strong>话题怎么出：</strong>读经济学人关于 AI 的文章 → 写 "Should AI replace human translators?"；读关于气候的 → 写 "Should developed countries pay for climate damage?"。保持话题多样，覆盖科技、政治、文化、教育。
+          </div>
+          <div style="background:#fef9f0; border:1px solid #f0e6d0; border-radius:var(--radius); padding:10px 14px; font-size:12px; color:var(--text-secondary);">
+            <strong>进阶节奏：</strong>大二每周 2 篇 → 大三每周 3 篇 → 大四每周 3 篇 + 限时缩至 30′。大二结束目标：英文作文没有系统性语法错误。大四目标：英语母语者评"基本不用改"。
+          </div>
+        </div>
+      </div>
+
+      <!-- 译 -->
+      <div class="flow-card full">
+        <h3><span class="dot dot-trans"></span> 翻译 · 每天两段 · 四步法（最核心）</h3>
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-size:13px;">
+          <div style="background:var(--accent-light); padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:4px;">STEP 1</div>
+            <div><em>自己翻</em><br><span style="color:var(--text-secondary); font-size:12px;">不查参考译文<br>不查 AI<br>允许查词典<br>限 25′ 内完成</span></div>
+          </div>
+          <div style="background:#f5f4f0; padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:4px;">STEP 2</div>
+            <div><em>对照参考译文</em><br><span style="color:var(--text-secondary); font-size:12px;">红笔划出所有差异<br>不只是错的地方<br>也包括"意思对但<br>表达不同"的地方</span></div>
+          </div>
+          <div style="background:#f5f4f0; padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:4px;">STEP 3</div>
+            <div><em>写一句收获</em><br><span style="color:var(--text-secondary); font-size:12px;">参考译文哪里更好？<br>选词？句式？处理手法？<br>写在旁边，就一句<br>如"定从拆成独立句"</span></div>
+          </div>
+          <div style="background:var(--accent); padding:14px; border-radius:var(--radius); color:#fff;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; opacity:0.8; margin-bottom:4px;">STEP 4 ★ 关键</div>
+            <div><em>第二天重翻同一段</em><br><span style="opacity:0.8; font-size:12px;">不看参考译文<br>检验昨天收获<br>有没有用上</span></div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:12px; font-size:12px; color:var(--text-secondary);">
+          <div style="background:#fef9f0; border:1px solid #f0e6d0; border-radius:var(--radius); padding:10px 14px;">
+            <strong>英译汉材料：</strong>大二：经济学人 → 大三：CATTI 二级真题 → 大四：浙大 717/812 真题
+          </div>
+          <div style="background:#fef9f0; border:1px solid #f0e6d0; border-radius:var(--radius); padding:10px 14px;">
+            <strong>汉译英材料：</strong>大二：张培基散文 → 大三：CATTI 二级真题 → 大四：浙大真题
+          </div>
+        </div>
+      </div>
+
+      <!-- 法语 -->
+      <div class="flow-card full">
+        <h3><span class="dot dot-fr"></span> 法语 · 每天 30′（考研二外不考听说，考词汇+语法+阅读+翻译）</h3>
+        <div style="font-size:11px; color:var(--text-muted); margin-bottom:16px;">浙大 255 法语二外题型：语法选择 · 完形填空 · 阅读理解 · 法译中。不考听力口语。</div>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; font-size:13px;">
+          <div style="background:var(--accent-light); padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:6px;">词汇 + 语法</div>
+            <div style="line-height:1.8; font-size:12px; color:var(--text-secondary);">
+              每天背 20 词（大二词汇 1500+ → 大三 2500+）<br>
+              每天默写动词变位 1 组<br>
+              每天推进《法语语法大全》10′<br>
+              课堂内容当天消化不堆积
+            </div>
+          </div>
+          <div style="background:#f5f4f0; padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:6px;">读</div>
+            <div style="line-height:1.8; font-size:12px; color:var(--text-secondary);">
+              大二上：课文朗读，练发音<br>
+              大二下：开始《小王子》法文版，查词典慢慢读<br>
+              大三上：法语短文每日 5′ 阅读<br>
+              大三下：做法语二外阅读理解真题
+            </div>
+          </div>
+          <div style="background:#f5f4f0; padding:14px; border-radius:var(--radius);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:6px;">翻译</div>
+            <div style="line-height:1.8; font-size:12px; color:var(--text-secondary);">
+              大二下：课文法译中练习<br>
+              大三上：各校法语二外真题中的翻译题<br>
+              大三下：浙大 255 真题翻译部分限时做<br>
+              大四上：查漏补缺
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px; background:#fef9f0; border:1px solid #f0e6d0; border-radius:var(--radius); padding:10px 14px; font-size:12px; color:var(--text-secondary);">
+          <strong>大二寒假：</strong>集中用《法语语法大全》过完语法体系第一遍。学校进度慢，必须提前跑。
+          <strong>检验：</strong>大三寒假找浙大 255 真题看一眼，感受差距。大三下真题目标 65+。
+        </div>
+      </div>
+
+      <!-- 翻译理论 -->
+      <div class="flow-card full">
+        <h3>翻译理论 · 大三启动 · 13 张卡片 + 英文输出</h3>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:8px;">大三上 · 搭框架做卡片</div>
+            <table style="width:100%; font-size:11px; border-collapse:collapse;">
+              <thead><tr><th style="text-align:left; padding:4px 8px; border-bottom:1px solid var(--border);">#</th><th style="text-align:left; padding:4px 8px; border-bottom:1px solid var(--border);">人物/理论</th><th style="text-align:left; padding:4px 8px; border-bottom:1px solid var(--border);">核心概念</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:3px 8px;">1</td><td style="padding:3px 8px;">奈达 Nida</td><td style="padding:3px 8px;">形式对等 vs 动态对等</td></tr>
+                <tr><td style="padding:3px 8px;">2</td><td style="padding:3px 8px;">纽马克 Newmark</td><td style="padding:3px 8px;">语义翻译 vs 交际翻译</td></tr>
+                <tr><td style="padding:3px 8px;">3</td><td style="padding:3px 8px;">卡特福德 Catford</td><td style="padding:3px 8px;">翻译转换理论</td></tr>
+                <tr><td style="padding:3px 8px;">4</td><td style="padding:3px 8px;">目的论 Reiss/Vermeer/Nord</td><td style="padding:3px 8px;">目的决定翻译策略</td></tr>
+                <tr><td style="padding:3px 8px;">5</td><td style="padding:3px 8px;">巴斯奈特 Bassnett</td><td style="padding:3px 8px;">文化转向</td></tr>
+                <tr><td style="padding:3px 8px;">6</td><td style="padding:3px 8px;">勒弗维尔 Lefevere</td><td style="padding:3px 8px;">改写、操纵、意识形态</td></tr>
+                <tr><td style="padding:3px 8px;">7</td><td style="padding:3px 8px;">韦努蒂 Venuti</td><td style="padding:3px 8px;">归化 vs 异化，译者的隐身</td></tr>
+              </tbody>
+            </table>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:6px;">西方理论 1-7：语言学流派 → 文化转向</div>
+          </div>
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--accent); margin-bottom:8px;">&nbsp;</div>
+            <table style="width:100%; font-size:11px; border-collapse:collapse;">
+              <thead><tr><th style="text-align:left; padding:4px 8px; border-bottom:1px solid var(--border);">#</th><th style="text-align:left; padding:4px 8px; border-bottom:1px solid var(--border);">人物/理论</th><th style="text-align:left; padding:4px 8px; border-bottom:1px solid var(--border);">核心概念</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:3px 8px;">8</td><td style="padding:3px 8px;">德里达 Derrida</td><td style="padding:3px 8px;">解构主义与翻译</td></tr>
+                <tr><td style="padding:3px 8px;">9</td><td style="padding:3px 8px;">严复</td><td style="padding:3px 8px;">信达雅</td></tr>
+                <tr><td style="padding:3px 8px;">10</td><td style="padding:3px 8px;">鲁迅</td><td style="padding:3px 8px;">硬译，拿来主义</td></tr>
+                <tr><td style="padding:3px 8px;">11</td><td style="padding:3px 8px;">傅雷</td><td style="padding:3px 8px;">神似</td></tr>
+                <tr><td style="padding:3px 8px;">12</td><td style="padding:3px 8px;">钱钟书</td><td style="padding:3px 8px;">化境</td></tr>
+                <tr><td style="padding:3px 8px;">13</td><td style="padding:3px 8px;">许渊冲</td><td style="padding:3px 8px;">三美论（意美、音美、形美）</td></tr>
+              </tbody>
+            </table>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:6px;">中国译论 8-13：从解构到许渊冲</div>
+          </div>
+        </div>
+        <div style="margin-top:12px; background:var(--accent-light); padding:14px; border-radius:var(--radius); font-size:12px; line-height:1.7;">
+          <strong>每张卡片三行：</strong>谁说的 → 核心观点（一句话） → 你自创的中英翻译例子。<br>
+          <strong>用书：</strong>谭载喜《西方翻译简史》（先翻一遍） + 谢天振《当代国外翻译理论与导读》（精读）。<br>
+          <strong>大三下英文输出：</strong>Munday <em>Introducing Translation Studies</em>。每周用英文写 1 个理论的 500 词解释：谁提出的 + 核心观点 + 你的翻译例子 + 一两句评价。13 周 13 篇，这就是 717 理论答案。<br>
+          <strong>大四上：</strong>浙大 717 真题理论部分实测 + 卡片滚动复习 + 知网搜浙大导师论文（许钧、郭国良、冯全功）。
+        </div>
+      </div>
+
+      <!-- 政治 -->
+      <div class="flow-card">
+        <h3>政治 · 大四暑假启动</h3>
+        <ol class="flow-steps">
+          <li><b>7-8 月：</b><em>肖秀荣精讲精练 + 徐涛网课 + 1000 题</em><span class="hint">每天 1.5–2h。知识点全覆盖</span></li>
+          <li><b>9-10 月：</b><em>1000 题第 2 遍 + 背诵笔记</em><span class="hint">只做错题</span></li>
+          <li><b>11 月：</b><em>肖八</em><span class="hint">选择题每道每选项吃透</span></li>
+          <li><b>12 月：</b><em>肖四往死里背</em><span class="hint">分析题背到默写。每天 3h+</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 4. 每周写作安排 ─── -->
+  <div class="section">
+    <div class="section-title"><span class="num">4</span> 每周写作安排</div>
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px;">
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:20px; box-shadow:var(--shadow);">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--accent); font-weight:600; margin-bottom:6px;">第 1 篇</div>
+        <div style="font-size:13px; line-height:1.7;">
+          根据当周精读文章主题<br>自出题目<br>限时 40′ 写 500 词<br>自查 → ChatGPT 改语法 → 重写
+        </div>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:20px; box-shadow:var(--shadow);">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--accent); font-weight:600; margin-bottom:6px;">第 2 篇</div>
+        <div style="font-size:13px; line-height:1.7;">
+          新话题<br>同样流程<br>写→改→重写<br>记错误类型，追踪进步
+        </div>
+      </div>
+      <div style="background:var(--accent-light); border:1px solid #d0d8e4; border-radius:var(--radius-lg); padding:20px;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--accent); font-weight:600; margin-bottom:6px;">周三 / 周日</div>
+        <div style="font-size:13px; line-height:1.7; color:var(--accent);">
+          写作日替换当天的翻译时间<br>大二每周 2 篇<br>大三提至每周 3 篇<br>大四提至每周 3 篇 + 限时 30′
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 5. 四年时间线 ─── -->
+  <div class="section">
+    <div class="section-title"><span class="num">5</span> 四年时间线</div>
+    <div class="timeline">
+      <div class="timeline-phase">
+        <div class="tl-label">2026.9 – 2027.1</div>
+        <div class="tl-title">大二上</div>
+        <div class="tl-items">
+          启动每日终局训练<br>
+          精读 90 篇+<br>
+          翻译 180 段+<br>
+          写作 40 篇+<br>
+          法语：发音定型，语法过半
+        </div>
+      </div>
+      <div class="timeline-phase">
+        <div class="tl-label">2027.2 – 7</div>
+        <div class="tl-title">大二下</div>
+        <div class="tl-items">
+          翻译材料升 CATTI 三级<br>
+          写作提至每周 3 篇<br>
+          法语：语法体系完整<br>
+          开始《小王子》阅读
+        </div>
+      </div>
+      <div class="timeline-phase">
+        <div class="tl-label">2027.9 – 2028.1</div>
+        <div class="tl-title">大三上</div>
+        <div class="tl-items">
+          翻译材料 → CATTI 二级<br>
+          <span class="hl">翻译理论启动</span><br>
+          13 张卡片完成<br>
+          法语词汇 2500+
+        </div>
+      </div>
+      <div class="timeline-phase">
+        <div class="tl-label">2028.2 – 7</div>
+        <div class="tl-title">大三下</div>
+        <div class="tl-items">
+          <span class="hl">CATTI 二级考试</span><br>
+          浙大真题精做<br>
+          翻译理论英文输出<br>
+          法语真题 65+
+        </div>
+      </div>
+      <div class="timeline-phase">
+        <div class="tl-label">2028.7 – 8</div>
+        <div class="tl-title">暑假</div>
+        <div class="tl-items">
+          <span class="hl">政治启动</span><br>
+          精讲精练 + 1000 题<br>
+          英语翻译保持手感<br>
+          真题摸底
+        </div>
+      </div>
+      <div class="timeline-phase">
+        <div class="tl-label">2028.9 – 12</div>
+        <div class="tl-title">大四上</div>
+        <div class="tl-items">
+          真题限时模考冲刺<br>
+          政治：肖八 → 肖四<br>
+          <span class="hl">10 月研招网报名</span><br>
+          <span class="hl">12 月下旬初试</span>
+        </div>
+      </div>
+      <div class="timeline-phase">
+        <div class="tl-label">2029.1 – 4</div>
+        <div class="tl-title">大四下</div>
+        <div class="tl-items">
+          复试准备<br>
+          口语强化 + 理论表达<br>
+          2 月查分<br>
+          3-4 月复试
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 6. 材料清单 ─── -->
+  <div class="section">
+    <div class="section-title"><span class="num">6</span> 材料清单</div>
+    <div style="overflow-x:auto;">
+    <table class="mat-table">
+      <thead>
+        <tr><th>类别</th><th>材料</th><th>获取</th><th>使用时间</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>精读</td><td>经济学人 App / 公众号搬运</td><td class="free">订阅 / 免费</td><td>大二起每天</td></tr>
+        <tr><td>词汇</td><td>专八词汇书 + Anki App</td><td class="buy">淘宝 + 免费</td><td>大二起每天</td></tr>
+        <tr><td>听力</td><td>BBC Sounds / B 站搬运</td><td class="free">免费</td><td>大二起每天</td></tr>
+        <tr><td>听力</td><td>TED 官网 / B 站</td><td class="free">免费</td><td>大二起每天</td></tr>
+        <tr><td>汉译英</td><td>张培基《英译中国现代散文选》第一册</td><td class="buy">淘宝 ~30 元</td><td>大二起每天</td></tr>
+        <tr><td>英译汉</td><td>CATTI 二级笔译真题</td><td class="buy">淘宝</td><td>大二下起</td></tr>
+        <tr><td>翻译理论</td><td>谭载喜《西方翻译简史》</td><td class="buy">淘宝 ~25 元</td><td>大三上</td></tr>
+        <tr><td>翻译理论</td><td>谢天振《当代国外翻译理论与导读》</td><td class="buy">淘宝 ~40 元</td><td>大三上</td></tr>
+        <tr><td>翻译理论英文</td><td>Munday <em>Introducing Translation Studies</em> 4th</td><td class="buy">淘宝影印 ~30 元</td><td>大三下</td></tr>
+        <tr><td>法语</td><td>学校教材 +《法语语法大全》外研社（橘色）</td><td class="buy">淘宝 ~50 元</td><td>大二起</td></tr>
+        <tr><td>法语阅读</td><td>《小王子》法文版 Le Petit Prince</td><td class="buy">淘宝 / 微信读书</td><td>大二下起</td></tr>
+        <tr><td>浙大真题</td><td>717 + 812 + 255 法语二外</td><td class="buy">淘宝 / 闲鱼 / 考研论坛</td><td>大三暑假摸底</td></tr>
+        <tr><td>政治</td><td>肖秀荣《精讲精练》+《1000 题》+ 肖八 + 肖四</td><td class="buy">淘宝 ~120 元全套</td><td class="hl">大四再买</td></tr>
+        <tr><td>政治</td><td>徐涛网课 +《背诵笔记》</td><td class="buy">B 站 / 淘宝</td><td class="hl">大四 7 月</td></tr>
+        <tr><td>学术</td><td>知网：浙大导师论文（许钧、郭国良、冯全功）</td><td class="free">学校图书馆</td><td>大三下</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ─── 7. 三个硬标尺 + 自检节点 ─── -->
+  <div class="section">
+    <div class="section-title"><span class="num">7</span> 三项硬标尺 · 大三结束必须完成</div>
+    <div class="milestones">
+      <div class="ms-card">
+        <div class="ms-num">1</div>
+        <div class="ms-label">CATTI 二级笔译通过</div>
+        <div class="ms-detail">翻译实战能力全国统一认定。<br>没过 = 717/812 风险大。</div>
+      </div>
+      <div class="ms-card">
+        <div class="ms-num">2</div>
+        <div class="ms-label">浙大法语二外真题 ≥ 65</div>
+        <div class="ms-detail">二外不拖后腿，总分才有空间。</div>
+      </div>
+      <div class="ms-card danger">
+        <div class="ms-num">3</div>
+        <div class="ms-label">经济学人不查词 90% + BBC 盲听 90%</div>
+        <div class="ms-detail">英语底盘不到终局，应试不稳。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">自检节点</div>
+    <div class="checkpoints">
+      <div class="cp">
+        <div class="cp-time">大二上结束</div>
+        <div class="cp-what">精读不查词 50%<br>BBC 抓大意<br>即兴说话 2′</div>
+        <div class="cp-pass">→ 正常</div>
+      </div>
+      <div class="cp">
+        <div class="cp-time">大二下结束</div>
+        <div class="cp-what">精读不查词 70%<br>BBC 抓 60%<br>即兴说话 3′</div>
+        <div class="cp-pass">→ 正常</div>
+      </div>
+      <div class="cp">
+        <div class="cp-time">大三上结束</div>
+        <div class="cp-what">精读不查词 85%<br>BBC 抓 80%<br>13 张卡片完成</div>
+        <div class="cp-pass">→ 正常</div>
+      </div>
+      <div class="cp" style="border-color:var(--red); border-width:2px;">
+        <div class="cp-time" style="color:var(--red);">★ 大三下结束</div>
+        <div class="cp-what">CATTI 二级通过<br>法语真题 65+<br>717/812 真题 120+</div>
+        <div class="cp-pass" style="color:var(--red); font-weight:600;">→ 能否报浙大</div>
+      </div>
+      <div class="cp">
+        <div class="cp-time">大四报志愿前</div>
+        <div class="cp-what">真题模考<br>稳定 400+</div>
+        <div class="cp-pass">→ 报浙大</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 8. 底线 ─── -->
+  <div class="footer">
+    <blockquote>
+      "所有材料，第一天起对着终局标准。<br>读不懂硬查。听不懂硬磨。<br>翻不好红笔标完重翻。<br>每天被打趴一次，站起一次。"
+    </blockquote>
+    <p style="margin-top:16px; font-size:12px; color:var(--text-muted);">
+      浙大翻译学 0502Z2 · 统考 5 人 · 复试线 351 · 目标 400+<br>
+      大二开始，时间在你这边。
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>
